@@ -1,6 +1,6 @@
 import { sharedModels } from '../../../features/site-content/defaults';
 import { CONTENT_EDITING_CACHE_TAG } from '@roottale/cms-renderer-next/routes';
-import { BLOG_SETTINGS_CACHE_TAG, METADATA_CACHE_TAG, SITE_METADATA_DEFAULTS_CACHE_TAG, SITE_PATTERNS_CACHE_TAG, THEME_CACHE_TAG } from '@roottale/cms-client/server';
+import { BLOG_SETTINGS_CACHE_TAG, SITE_VERIFICATION_CACHE_TAG, METADATA_CACHE_TAG, SITE_METADATA_DEFAULTS_CACHE_TAG, SITE_PATTERNS_CACHE_TAG, THEME_CACHE_TAG } from '@roottale/cms-client/server';
 import { verifyRootTaleWebhook } from '@roottale/cms-client/webhook';
 import { revalidatePath, revalidateTag } from 'next/cache';
 
@@ -101,6 +101,11 @@ export async function POST(request: Request): Promise<Response> {
     revalidateTag(METADATA_CACHE_TAG, { expire: 0 });
     revalidatePath('/', 'layout');
     revalidatePath('/sitemap-static.xml');
+    // area가 없는 구형 설정 알림도 소유 확인 캐시를 갱신한다.
+    if (!payload.area || payload.area === 'site_verification') {
+      revalidateTag(SITE_VERIFICATION_CACHE_TAG, { expire: 0 });
+      revalidatePath('/robots.txt');
+    }
   }
 
   const targets = revalidationTargets(verification.event, paths);

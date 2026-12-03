@@ -20,6 +20,7 @@ import {
 
 export type RevalidationPayload = {
   readonly paths: string[];
+  readonly area?: string;
   readonly postId?: string;
   readonly modelKey?: string;
   readonly slug?: string;
@@ -42,8 +43,10 @@ export function readRevalidationPayload(rawBody: string): RevalidationPayload | 
     const rawPostId = Reflect.get(parsed, 'postId');
     const rawModelKey = Reflect.get(parsed, 'modelKey');
     const rawSlug = Reflect.get(parsed, 'slug');
+    const rawArea = Reflect.get(parsed, 'area');
     return {
       paths,
+      ...(typeof rawArea === 'string' && rawArea.trim() ? { area: rawArea.trim() } : {}),
       ...(typeof rawPostId === 'string' && rawPostId.trim()
         ? { postId: rawPostId.trim() }
         : {}),

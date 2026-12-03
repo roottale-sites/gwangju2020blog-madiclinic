@@ -358,3 +358,13 @@ describe('사이트 내용 공유 문서 발행', () => {
     expect(revalidatePath.mock.calls.some(call => call[1] === 'page')).toBe(true);
   });
 });
+
+
+test('site_verification 저장은 전용 태그와 robots·head를 즉시 갱신한다', async () => {
+  verifyRootTaleWebhook.mockResolvedValue({ ok: true, event: 'theme.updated', deliveryId: 'verification-test' });
+  const response = await POST(webhookRequest({ area: 'site_verification', paths: [] }));
+  expect(response.status).toBe(200);
+  expect(revalidateTag).toHaveBeenCalledWith('rt-site-verification', { expire: 0 });
+  expect(revalidatePath).toHaveBeenCalledWith('/robots.txt');
+  expect(revalidatePath).toHaveBeenCalledWith('/', 'layout');
+});
