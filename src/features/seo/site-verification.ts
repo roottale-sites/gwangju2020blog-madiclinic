@@ -1,14 +1,16 @@
 import { cache } from 'react';
 import {
   THEME_CACHE_TAG,
+  SITE_VERIFICATION_CACHE_TAG,
+  fetchSiteTags,
   fetchTheme,
   siteVerificationMetadata,
   type SiteVerificationMetadata,
 } from '@roottale/cms-client/server';
 
 /**
- * ROOT-ADMIN 설정 → 연동에서 저장한 Google·네이버 소유 확인 코드와 GTM.
- * 저장하면 `theme.updated` 웹훅이 `THEME_CACHE_TAG`와 루트 layout을 갱신한다.
+ * ROOT-ADMIN 설정 → 연동에서 저장한 검색엔진 소유 확인 코드와 GTM.
+ * 소유 확인은 전용 캐시로, 추적 설정은 기존 theme 캐시로 조회한다.
  */
 const THEME_REVALIDATE_SECONDS = 3600;
 
@@ -24,14 +26,13 @@ const FALLBACK_VERIFICATION: SiteVerificationMetadata = {
 const FALLBACK_GOOGLE_TAG_MANAGER_ID = 'GTM-T7TXDQ88';
 
 type SiteIntegrations = {
-  verification?: SiteVerificationMetadata;
   googleTagManagerId?: string;
 };
 
-/** metadata와 공개 화면이 요청당 한 번의 theme 조회를 공유한다. */
+/** 공개 화면의 GTM 조회·실패 시 대체값은 기존 동작을 유지한다. */
 export const loadSiteIntegrations = cache(async (): Promise<SiteIntegrations> => {
   const apiKey = process.env.ROOTTALE_API_KEY?.trim();
-  if (!apiKey || apiKey === 'local_unconfigured') return { verification: FALLBACK_VERIFICATION };
+  if (!apiKey || apiKey === 'local_unconfigured') return {};
   try {
     const theme = await fetchTheme({
       apiKey,
@@ -41,15 +42,36 @@ export const loadSiteIntegrations = cache(async (): Promise<SiteIntegrations> =>
       revalidate: THEME_REVALIDATE_SECONDS,
     });
     return {
-      verification: siteVerificationMetadata(theme.siteVerification),
       googleTagManagerId: theme.siteTracking?.googleTagManagerId,
     };
   } catch {
-    console.warn('검색엔진 소유 확인 코드와 GTM을 불러오지 못해 마지막 확인 값을 사용합니다.');
-    return { verification: FALLBACK_VERIFICATION, googleTagManagerId: FALLBACK_GOOGLE_TAG_MANAGER_ID };
+    console.warn('GTM을 불러오지 못해 마지막 확인 값을 사용합니다.');
+    return { googleTagManagerId: FALLBACK_GOOGLE_TAG_MANAGER_ID };
   }
 });
 
+/** head와 robots가 동일한 설정·캐시 태그를 사용한다. 실패 처리는 호출자가 결정한다. */
+export const loadSiteVerificationSettings = cache(async () => {
+  const apiKey = process.env.ROOTTALE_API_KEY?.trim();
+  if (!apiKey || apiKey === 'local_unconfigured') return undefined;
+  const tags = await fetchSiteTags({
+    apiKey,
+    baseUrl: process.env.ROOTTALE_API_BASE?.trim() || 'https://api.roottale.com',
+    siteId: process.env.NEXT_PUBLIC_ROOTTALE_SITE_ID?.trim() || undefined,
+    area: 'verification',
+    tags: [SITE_VERIFICATION_CACHE_TAG],
+    revalidate: THEME_REVALIDATE_SECONDS,
+  });
+  return tags.siteVerification;
+});
+
 export async function loadSiteVerification(): Promise<SiteVerificationMetadata | undefined> {
-  return (await loadSiteIntegrations()).verification;
+  const apiKey = process.env.ROOTTALE_API_KEY?.trim();
+  if (!apiKey || apiKey === 'local_unconfigured') return FALLBACK_VERIFICATION;
+  try {
+    return siteVerificationMetadata(await loadSiteVerificationSettings());
+  } catch {
+    console.warn('검색엔진 소유 확인 코드를 불러오지 못해 마지막 확인 값을 사용합니다.');
+    return FALLBACK_VERIFICATION;
+  }
 }
