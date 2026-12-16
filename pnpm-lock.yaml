@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@roottale/analytics-runtime':
-        specifier: 0.12.0
-        version: 0.12.0(next@16.4.6(@playwright/test@1.55.0)(@types/node@24.13.4)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react@19.3.0)
+        specifier: 0.15.0
+        version: 0.15.0(next@16.4.6(@playwright/test@1.55.0)(@types/node@24.13.4)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react@19.3.0)
       '@roottale/cms-client':
         specifier: 0.81.0
         version: 0.81.0
@@ -597,6 +597,17 @@ packages:
 
   '@roottale/analytics-runtime@0.12.0':
     resolution: {integrity: sha512-YcZHO0T1+B5f4vr3Cz8zMCbdSxJYJKm7xIPu6hwpcjIgfSMHIkQDp/SisxJKt7hSDEIvXGaO7xZH0Sn/yOp/UQ==}
+    peerDependencies:
+      next: ^16.0.0
+      react: ^19.0.0
+    peerDependenciesMeta:
+      next:
+        optional: true
+      react:
+        optional: true
+
+  '@roottale/analytics-runtime@0.15.0':
+    resolution: {integrity: sha512-XY8D8bWk7anG1UPmGt+HaXqhO6ia5EGl4mbSpDHvvC0KA40gjFwVLlZnf7TLzIvOHeAtW874vTKqytzZG8q0iQ==}
     peerDependencies:
       next: ^16.0.0
       react: ^19.0.0
@@ -1385,6 +1396,11 @@ snapshots:
     optional: true
 
   '@roottale/analytics-runtime@0.12.0(next@16.4.6(@playwright/test@1.55.0)(@types/node@24.13.4)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react@19.3.0)':
+    optionalDependencies:
+      next: 16.4.6(@playwright/test@1.55.0)(@types/node@24.13.4)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+      react: 19.3.0
+
+  '@roottale/analytics-runtime@0.15.0(next@16.4.6(@playwright/test@1.55.0)(@types/node@24.13.4)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react@19.3.0)':
     optionalDependencies:
       next: 16.4.6(@playwright/test@1.55.0)(@types/node@24.13.4)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       react: 19.3.0
