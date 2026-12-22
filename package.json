@@ -30,10 +30,10 @@
     "vitest": "^3.2.7"
   },
   "dependencies": {
-    "@roottale/analytics-runtime": "0.16.0",
-    "@roottale/cms-client": "0.87.6",
-    "@roottale/cms-core": "0.87.6",
-    "@roottale/cms-renderer-next": "0.87.6",
+    "@roottale/analytics-runtime": "0.16.1",
+    "@roottale/cms-client": "0.88.0",
+    "@roottale/cms-core": "0.88.0",
+    "@roottale/cms-renderer-next": "0.88.0",
     "domhandler": "^5.0.3",
     "htmlparser2": "^12.0.0",
     "next": "16.5.2",
