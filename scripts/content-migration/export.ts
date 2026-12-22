@@ -27,7 +27,6 @@ function canonical(value: unknown): string {
 }
 const hash = (value: string) => createHash('sha256').update(value).digest('hex');
 const contract = JSON.parse(await readFile('cms/site-content-contract.json', 'utf8'));
-contract.version = 7;
 contract.models = contract.models.filter((model: { modelKey: string }) => !sharedModels.some(shared => shared.key === model.modelKey));
 contract.models.push(...sharedModels.map(model => ({ modelKey: model.key, preset: 'entity', templateKey: model.key, allowedQueryFields: [], shared: true,
   ...(model.key === 'clinic-common' ? { sharedFieldVerification: clinicCommonVerification } : {}) })));

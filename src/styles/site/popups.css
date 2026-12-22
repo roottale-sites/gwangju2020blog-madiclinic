@@ -13,10 +13,12 @@
   font-family: var(--madi-font);
 }
 .rt-exposure-backdrop .madi-popup.rt-exposure--popup {
-  inline-size: min(100%, var(--rt-exposure-popup-width, 34rem));
   max-block-size: calc(100dvh - 40px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
   border-radius: var(--madi-radius-md);
   padding-block-end: 0;
+}
+.rt-exposure-backdrop .madi-popup.rt-exposure--popup:not(.rt-exposure--tabs) {
+  inline-size: min(100%, var(--rt-exposure-popup-width, 34rem));
 }
 .madi-popup .rt-exposure__title { font-weight: 600; word-break: keep-all; }
 .madi-popup .rt-exposure__asset { object-fit: contain; }
