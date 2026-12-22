@@ -12,14 +12,14 @@ importers:
         specifier: 0.16.1
         version: 0.16.1(next@16.5.2(@playwright/test@1.55.1)(@types/node@24.13.4)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react@19.3.0)
       '@roottale/cms-client':
-        specifier: 0.88.0
-        version: 0.88.0
+        specifier: 0.89.0
+        version: 0.89.0
       '@roottale/cms-core':
-        specifier: 0.88.0
-        version: 0.88.0
+        specifier: 0.89.0
+        version: 0.89.0
       '@roottale/cms-renderer-next':
-        specifier: 0.88.0
-        version: 0.88.0(next@16.5.2(@playwright/test@1.55.1)(@types/node@24.13.4)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+        specifier: 0.89.0
+        version: 0.89.0(next@16.5.2(@playwright/test@1.55.1)(@types/node@24.13.4)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       domhandler:
         specifier: ^5.0.3
         version: 5.0.3
@@ -673,20 +673,20 @@ packages:
       react:
         optional: true
 
-  '@roottale/cms-client@0.88.0':
-    resolution: {integrity: sha512-YmKQKpgvsVDMbm/lSAuy1puQY7bNMI/EUSOpd5j53WNjutWj592y8tkn2ubmqLrzX42qZiXwA8k63DeiVQgU2Q==}
+  '@roottale/cms-client@0.89.0':
+    resolution: {integrity: sha512-n+DBnC7JS//DAZw1vSZI+rKwqLPhSMWsWVzIw//NTNGKZNRIEhaPCNOYtX2nGHJzCIZVJYDRqg9dqTQOoR6xPg==}
 
-  '@roottale/cms-core@0.88.0':
-    resolution: {integrity: sha512-DNecMrlnHQFB3vBp76ryzHqkzeNvGq0eRIKM0OoPOAXcO6cntV9jZi9Yo1z7oHiSo0mnQHW5uOiEEtbGIXdcrQ==}
+  '@roottale/cms-core@0.89.0':
+    resolution: {integrity: sha512-MJGAOFVXrCBvHF+1DH205LGY/xVMhnnUnK4aTGJ7rZCoT1TuFZCjJ8uLWm/ATK7XYU0gUG1cUqqB4YJ9X4YozA==}
 
-  '@roottale/cms-renderer-next@0.88.0':
-    resolution: {integrity: sha512-IVizK4uLZrc+9+Ltzdpkt33hdKUqo7Ki6/NHupQEWtAGYQp7CS22QYRHcPnPnOXK8n/yECmUhBmArcg3T6LqsQ==}
+  '@roottale/cms-renderer-next@0.89.0':
+    resolution: {integrity: sha512-ae75qS18AZ9O3p92SAcSu/CrIoG8cH/ADLh1rOAVakTPOXnWixe0NOIk53OQbr4Xv959gZUJrCkQAmfNAFIjpw==}
     peerDependencies:
       react: ^19.0.0
       react-dom: ^19.0.0
 
-  '@roottale/inquiry-forms@0.3.1':
-    resolution: {integrity: sha512-+G6nZGexnbTXlMnQifnztiCor9FcdnjwIxY3AN7Lj36fAT7n8b69p8fGiM4wYDVShGHycTz98gKx0l6dZ5jIhA==}
+  '@roottale/inquiry-forms@0.4.0':
+    resolution: {integrity: sha512-l9YjS4Ph9k8dbIIVDfeNHlZ2/MNNifdtjvQDqZEpvwTGVYx5V3GOYgXamk8+G76zGtHPFnQQtVtp6f5cVlE2sA==}
 
   '@swc/helpers@0.5.24':
     resolution: {integrity: sha512-6tcXo4kA8HgGO7AVmawB57RYi/piBPYVHVcO6dXjX+SZw8GoHmi262sp4v2Ha2kNP9Cx84qei27yT+fjS1lxgg==}
@@ -1142,8 +1142,8 @@ packages:
     engines: {node: '>=8'}
     hasBin: true
 
-  zod@3.25.76:
-    resolution: {integrity: sha512-gzUt/qt81nXsFGKIFcC3YnfEAx5NkunCfnDlvuBSSFS02bcXu4Lmea0AFIUwbLWxWPx3d9p8S5QoaujKcNQxcQ==}
+  zod@4.6.7:
+    resolution: {integrity: sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg==}
 
 snapshots:
 
@@ -1499,32 +1499,32 @@ snapshots:
       next: 16.5.2(@playwright/test@1.55.1)(@types/node@24.13.4)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       react: 19.3.0
 
-  '@roottale/cms-client@0.88.0':
+  '@roottale/cms-client@0.89.0':
     dependencies:
-      '@roottale/cms-core': 0.88.0
-      '@roottale/inquiry-forms': 0.3.1
+      '@roottale/cms-core': 0.89.0
+      '@roottale/inquiry-forms': 0.4.0
       jose: 5.10.0
 
-  '@roottale/cms-core@0.88.0':
+  '@roottale/cms-core@0.89.0':
     dependencies:
       postcss: 8.5.28
       sanitize-html: 2.18.2
       uuidv7: 1.2.1
-      zod: 3.25.76
+      zod: 4.6.7
 
-  '@roottale/cms-renderer-next@0.88.0(next@16.5.2(@playwright/test@1.55.1)(@types/node@24.13.4)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)':
+  '@roottale/cms-renderer-next@0.89.0(next@16.5.2(@playwright/test@1.55.1)(@types/node@24.13.4)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)':
     dependencies:
       '@roottale/analytics-runtime': 0.16.1(next@16.5.2(@playwright/test@1.55.1)(@types/node@24.13.4)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react@19.3.0)
-      '@roottale/cms-client': 0.88.0
-      '@roottale/cms-core': 0.88.0
+      '@roottale/cms-client': 0.89.0
+      '@roottale/cms-core': 0.89.0
       react: 19.3.0
       react-dom: 19.3.0(react@19.3.0)
     transitivePeerDependencies:
       - next
 
-  '@roottale/inquiry-forms@0.3.1':
+  '@roottale/inquiry-forms@0.4.0':
     dependencies:
-      zod: 3.25.76
+      zod: 4.6.7
 
   '@swc/helpers@0.5.24': {}
 
@@ -2023,4 +2023,4 @@ snapshots:
       siginfo: 2.0.0
       stackback: 0.0.2
 
-  zod@3.25.76: {}
+  zod@4.6.7: {}
