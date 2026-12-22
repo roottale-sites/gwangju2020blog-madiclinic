@@ -9,17 +9,17 @@ importers:
   .:
     dependencies:
       '@roottale/analytics-runtime':
-        specifier: 0.15.0
-        version: 0.15.0(next@16.5.2(@playwright/test@1.55.0)(@types/node@24.13.4)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react@19.3.0)
+        specifier: 0.16.0
+        version: 0.16.0(next@16.5.2(@playwright/test@1.55.0)(@types/node@24.13.4)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react@19.3.0)
       '@roottale/cms-client':
-        specifier: 0.81.0
-        version: 0.81.0
+        specifier: 0.87.6
+        version: 0.87.6
       '@roottale/cms-core':
-        specifier: 0.81.0
-        version: 0.81.0
+        specifier: 0.87.6
+        version: 0.87.6
       '@roottale/cms-renderer-next':
-        specifier: 0.81.0
-        version: 0.81.0(next@16.5.2(@playwright/test@1.55.0)(@types/node@24.13.4)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+        specifier: 0.87.6
+        version: 0.87.6(next@16.5.2(@playwright/test@1.55.0)(@types/node@24.13.4)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       domhandler:
         specifier: ^5.0.3
         version: 5.0.3
@@ -662,8 +662,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@roottale/analytics-runtime@0.12.0':
-    resolution: {integrity: sha512-YcZHO0T1+B5f4vr3Cz8zMCbdSxJYJKm7xIPu6hwpcjIgfSMHIkQDp/SisxJKt7hSDEIvXGaO7xZH0Sn/yOp/UQ==}
+  '@roottale/analytics-runtime@0.16.0':
+    resolution: {integrity: sha512-fnVxoJuNMVXlzTWWlR7mGD/KZn0EBnPqXv40/jad4g6lE2/lrmo1LJ9cPpY80sQzzgyvrZy5XGG8I/2Uatn2IA==}
     peerDependencies:
       next: ^16.0.0
       react: ^19.0.0
@@ -673,25 +673,14 @@ packages:
       react:
         optional: true
 
-  '@roottale/analytics-runtime@0.15.0':
-    resolution: {integrity: sha512-XY8D8bWk7anG1UPmGt+HaXqhO6ia5EGl4mbSpDHvvC0KA40gjFwVLlZnf7TLzIvOHeAtW874vTKqytzZG8q0iQ==}
-    peerDependencies:
-      next: ^16.0.0
-      react: ^19.0.0
-    peerDependenciesMeta:
-      next:
-        optional: true
-      react:
-        optional: true
+  '@roottale/cms-client@0.87.6':
+    resolution: {integrity: sha512-a7spHYLyAIY/CQAZ/FThCmsvDgngy1usHEtdNN12kzRGBljGs67UP7ZLyUm3mAsMidLiN2SnPsVe6gjPI3oi/A==}
 
-  '@roottale/cms-client@0.81.0':
-    resolution: {integrity: sha512-kSmVgPhesWF/WLJrDA6meY4kbVRL7N8D2IB75HDJrtJ3RMmS80wndU08JDQnxNVc02HgqdJM4NjAXPwq27HMBg==}
+  '@roottale/cms-core@0.87.6':
+    resolution: {integrity: sha512-ezSdw9Dn+Om2n/800hoXGahuvnarrVb/d+yGbEwZBHHNDLI5C5JBY7kY80jWArDGHLCWB8VrbHQBJd1DVl1/9w==}
 
-  '@roottale/cms-core@0.81.0':
-    resolution: {integrity: sha512-SZDINwhOO12BPuAdYn1qiow/3MtMgd8X2xViBtJLdVSGJBFxXN2zb8TdQx09b4c7dGuMzxPO82Ma9Wc6hPbLaQ==}
-
-  '@roottale/cms-renderer-next@0.81.0':
-    resolution: {integrity: sha512-OpGGTz4w3rIAKb4lTvrtUFfqLvNP6vR+rIC42KRDRMMNZrr37yask8555ryYJW5x5XjeJYPusFX4tsGEq5Xq2g==}
+  '@roottale/cms-renderer-next@0.87.6':
+    resolution: {integrity: sha512-g6YHUNtx5S51ocfC558JDiLe+C5w+iAr7/hHboHIePPLea3kdwvUGYHyXyNZyZrV5QrTbS2j9UGdPsCpD3YA4A==}
     peerDependencies:
       react: ^19.0.0
       react-dom: ^19.0.0
@@ -1509,34 +1498,29 @@ snapshots:
   '@rollup/rollup-win32-x64-msvc@4.63.3':
     optional: true
 
-  '@roottale/analytics-runtime@0.12.0(next@16.5.2(@playwright/test@1.55.0)(@types/node@24.13.4)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react@19.3.0)':
+  '@roottale/analytics-runtime@0.16.0(next@16.5.2(@playwright/test@1.55.0)(@types/node@24.13.4)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react@19.3.0)':
     optionalDependencies:
       next: 16.5.2(@playwright/test@1.55.0)(@types/node@24.13.4)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       react: 19.3.0
 
-  '@roottale/analytics-runtime@0.15.0(next@16.5.2(@playwright/test@1.55.0)(@types/node@24.13.4)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react@19.3.0)':
-    optionalDependencies:
-      next: 16.5.2(@playwright/test@1.55.0)(@types/node@24.13.4)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
-      react: 19.3.0
-
-  '@roottale/cms-client@0.81.0':
+  '@roottale/cms-client@0.87.6':
     dependencies:
-      '@roottale/cms-core': 0.81.0
+      '@roottale/cms-core': 0.87.6
       '@roottale/inquiry-forms': 0.3.0
       jose: 5.10.0
 
-  '@roottale/cms-core@0.81.0':
+  '@roottale/cms-core@0.87.6':
     dependencies:
       postcss: 8.5.28
       sanitize-html: 2.17.6
       uuidv7: 1.2.1
       zod: 3.25.76
 
-  '@roottale/cms-renderer-next@0.81.0(next@16.5.2(@playwright/test@1.55.0)(@types/node@24.13.4)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)':
+  '@roottale/cms-renderer-next@0.87.6(next@16.5.2(@playwright/test@1.55.0)(@types/node@24.13.4)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)':
     dependencies:
-      '@roottale/analytics-runtime': 0.12.0(next@16.5.2(@playwright/test@1.55.0)(@types/node@24.13.4)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react@19.3.0)
-      '@roottale/cms-client': 0.81.0
-      '@roottale/cms-core': 0.81.0
+      '@roottale/analytics-runtime': 0.16.0(next@16.5.2(@playwright/test@1.55.0)(@types/node@24.13.4)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react@19.3.0)
+      '@roottale/cms-client': 0.87.6
+      '@roottale/cms-core': 0.87.6
       react: 19.3.0
       react-dom: 19.3.0(react@19.3.0)
     transitivePeerDependencies:
