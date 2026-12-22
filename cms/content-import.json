@@ -48,7 +48,7 @@
     "entry/faq-footer": "01a1ab15-6532-72ed-a0c3-97b791cb1bbd"
   },
   "contract": {
-    "version": 7,
+    "version": 8,
     "pages": [],
     "models": [
       {
@@ -244,7 +244,27 @@
           "small",
           "medium",
           "large"
-        ]
+        ],
+        "display": {
+          "maxDesktopVisibleCount": 1,
+          "openModes": [
+            "auto",
+            "on_tap"
+          ],
+          "intervalOptionsMs": [
+            3000,
+            5000,
+            7000,
+            10000
+          ],
+          "defaults": {
+            "desktopVisibleCount": 1,
+            "autoplay": true,
+            "intervalMs": 5000,
+            "desktopOpenMode": "auto",
+            "mobileOpenMode": "auto"
+          }
+        }
       }
     ],
     "metadata": {

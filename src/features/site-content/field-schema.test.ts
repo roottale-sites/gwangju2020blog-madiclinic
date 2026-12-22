@@ -7,7 +7,7 @@ import receipt from '../../../cms/content-runtime-receipt.json';
 import { definitions, leafKeys } from '../../../scripts/content-migration/field-schema';
 
 test('공유 필드 원문·계약·관리자 양식이 같은 스키마를 사용한다', () => {
-  expect(contract.version).toBe(7); expect(contract.pages).toEqual([]);
+  expect(contract.version).toBe(8); expect(contract.pages).toEqual([]);
   expect(manifest.contract).toEqual(contract);
   for (const [index, entry] of manifest.entries.entries()) {
     const fields = definitions(entry.fields); expect(fields).toEqual(manifest.fieldGroups[index]!.fields);
