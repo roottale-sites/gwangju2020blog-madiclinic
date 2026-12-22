@@ -20,7 +20,7 @@
     "cms:content:export": "node --import tsx scripts/content-migration/export.ts"
   },
   "devDependencies": {
-    "@playwright/test": "1.55.0",
+    "@playwright/test": "1.55.1",
     "@types/node": "^24.13.3",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.4",
@@ -30,15 +30,15 @@
     "vitest": "^3.2.7"
   },
   "dependencies": {
-    "@roottale/analytics-runtime": "0.15.0",
-    "@roottale/cms-client": "0.81.0",
-    "@roottale/cms-core": "0.81.0",
-    "@roottale/cms-renderer-next": "0.81.0",
+    "@roottale/analytics-runtime": "0.16.1",
+    "@roottale/cms-client": "0.88.0",
+    "@roottale/cms-core": "0.88.0",
+    "@roottale/cms-renderer-next": "0.88.0",
     "domhandler": "^5.0.3",
     "htmlparser2": "^12.0.0",
     "next": "16.5.2",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
-    "sanitize-html": "2.17.6"
+    "sanitize-html": "2.18.2"
   }
 }
