@@ -240,6 +240,7 @@ export async function fetchColumnPostsPage(
   const response = await fetch(postsUrl(config, params), {
     method: 'GET',
     headers: authHeaders(config.apiKey),
+    next: { revalidate: 86400 },
   });
   if (!response.ok) throw await upstreamError(response);
 
@@ -267,7 +268,11 @@ export async function fetchColumnPostBySlug(
   if (options.locale) params.set('locale', options.locale);
 
   const url = postsUrl(config, params, `/${encodeURIComponent(slugOrId)}`);
-  const response = await fetch(url, { method: 'GET', headers: authHeaders(config.apiKey) });
+  const response = await fetch(url, {
+    method: 'GET',
+    headers: authHeaders(config.apiKey),
+    next: { revalidate: 86400 },
+  });
   if (response.status === 404) return null;
   if (!response.ok) throw await upstreamError(response);
 
@@ -285,6 +290,7 @@ export async function fetchColumnCategories(
   const response = await fetch(`${base}/v1/cms/public/categories?${params}`, {
     method: 'GET',
     headers: authHeaders(config.apiKey),
+    next: { revalidate: 86400 },
   });
   if (!response.ok) throw await upstreamError(response);
 

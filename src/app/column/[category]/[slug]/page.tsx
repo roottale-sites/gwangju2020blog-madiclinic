@@ -9,7 +9,8 @@ import ColumnDetailRoute, {
 
 type NestedColumnPageProps = { params: Promise<{ category: string; slug: string }> };
 
-export const dynamic = 'force-dynamic';
+export function generateStaticParams() { return []; }
+export const revalidate = 86400;
 
 function decodeSegment(value: string): string {
   try {

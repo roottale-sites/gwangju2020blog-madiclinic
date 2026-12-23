@@ -20,7 +20,8 @@ type ReviewDetailPageProps = {
   params: Promise<{ slug: string }>;
 };
 
-export const dynamic = 'force-dynamic';
+export function generateStaticParams() { return []; }
+export const revalidate = 86400;
 
 function decodeSlugParam(value: string): string {
   try {

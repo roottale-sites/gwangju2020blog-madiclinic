@@ -12,7 +12,7 @@ import { pageSeoMetadata } from '../../features/seo/cms-metadata';
  * 프리렌더를 하면 빌드 순간의 CMS 상태가 굳어 런타임의 비밀값·장애가 반영되지
  * 않는다(칼럼·후기와 같은 판정).
  */
-export const dynamic = 'force-dynamic';
+export const revalidate = 86400;
 
 export async function generateMetadata(): Promise<Metadata> {
   return {

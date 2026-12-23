@@ -21,7 +21,7 @@ export async function GET(): Promise<Response> {
   return new Response(buildReviewSitemapXml(result.data, await loadSitemapMetadata(['reviews'])), {
     headers: {
       'content-type': 'application/xml; charset=utf-8',
-      'cache-control': 'no-store',
+      'cache-control': 'public, max-age=0, s-maxage=300, stale-while-revalidate=3600',
     },
   });
 }

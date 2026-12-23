@@ -2,18 +2,17 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { NextRequest } from 'next/server';
 import Page, { metadata } from '../../app/preview/content/[id]/page';
-import RootLayout, { generateMetadata } from '../../app/layout';
+import RootLayout from '../../app/layout';
 import { proxy } from '../../proxy';
 import { reviewFixture } from '../reviews/review-fixture';
 import { initialContent } from './fixtures';
 import receipt from '../../../cms/content-runtime-receipt.json';
-const { fetchPreview, loadContent, headerValues, verification } = vi.hoisted(() => ({
-  fetchPreview: vi.fn(), loadContent: vi.fn(), verification: vi.fn(), headerValues: { preview: true },
+const { fetchPreview, loadContent, pathname } = vi.hoisted(() => ({
+  fetchPreview: vi.fn(), loadContent: vi.fn(), pathname: vi.fn(() => '/preview/content/id'),
 }));
 vi.mock('@roottale/cms-client/server', async original => ({ ...await original<typeof import('@roottale/cms-client/server')>(), fetchPostPreview: fetchPreview }));
 vi.mock('./source', async original => ({ ...await original<typeof import('./source')>(), loadSiteContent: loadContent }));
-vi.mock('../seo/site-verification', () => ({ loadSiteVerification: verification }));
-vi.mock('next/headers', () => ({ headers: async () => new Headers(headerValues.preview ? { 'x-madi-preview': '1' } : {}) }));
+vi.mock('next/navigation', async original => ({ ...await original<typeof import('next/navigation')>(), usePathname: pathname }));
 vi.mock('../../components/site/SiteLayout', () => ({ default: () => <div>공개 헤더·팝업</div> }));
 vi.mock('../analytics/RootAnalytics', () => ({ RootAnalytics: () => <div>공개 분석</div> }));
 const content = initialContent('column-footer');
@@ -24,7 +23,7 @@ function post() {
       contractVersion: receipt.contractVersion, templateVersion: receipt.templateVersion } } };
 }
 const props = (id = document.id, token: string | string[] | undefined = 'fixture-token') => ({ params: Promise.resolve({ id }), searchParams: Promise.resolve({ token }) });
-beforeEach(() => { vi.stubEnv('ROOTTALE_API_KEY','fixture-key'); fetchPreview.mockReset().mockResolvedValue(post()); loadContent.mockReset(); verification.mockReset(); });
+beforeEach(() => { pathname.mockReturnValue('/preview/content/id'); vi.stubEnv('ROOTTALE_API_KEY','fixture-key'); fetchPreview.mockReset().mockResolvedValue(post()); loadContent.mockReset().mockResolvedValue({ documents: [] }); });
 afterEach(() => { vi.unstubAllEnvs(); });
 test.each([undefined, '', ['fixture-token']])('토큰 누락·배열은 API 호출 없이 404다: %s', async token => {
   await expect(Page({ params: props().params, searchParams: Promise.resolve({ token }) })).rejects.toThrow('NEXT_HTTP_ERROR_FALLBACK;404');
@@ -49,11 +48,9 @@ test('계약·템플릿 호환성을 확인하고 맞는 문서만 클릭 편집
   const staleHtml = renderToStaticMarkup(await Page(props()));
   expect(staleHtml).toContain('미리보기 갱신이 필요합니다'); expect(staleHtml).not.toContain('data-rt-edit');
 });
-test('미리보기 layout에는 공개 푸터·팝업·분석·JSON-LD와 소유 확인 조회가 없다', async () => {
+test('미리보기 layout에는 공개 푸터·팝업·분석·JSON-LD가 없고 페이지 metadata가 noindex·no-referrer다', async () => {
   const html = renderToStaticMarkup(await RootLayout({ children: <main>초안</main> }));
   expect(html).toContain('초안'); expect(html).not.toContain('공개'); expect(html).not.toContain('application/ld+json');
-  expect(loadContent).not.toHaveBeenCalled();
-  expect((await generateMetadata()).robots).toEqual({ index: false, follow: false }); expect(verification).not.toHaveBeenCalled();
   expect(metadata.robots).toEqual({ index: false, follow: false }); expect(metadata.referrer).toBe('no-referrer');
 });
 test('미리보기 응답은 no-store·noindex·no-referrer이고 승인된 관리자 iframe만 허용한다', async () => {

@@ -1,10 +1,8 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { notFound, permanentRedirect } from 'next/navigation';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
-import { withSiteTracking } from './with-site-tracking';
+import { productionTrackingScript, withSiteTracking } from './with-site-tracking';
 
-const { requestHeaders } = vi.hoisted(() => ({ requestHeaders: vi.fn() }));
-vi.mock('next/headers', () => ({ headers: requestHeaders }));
 const fetchMock = vi.fn();
 const host = 'gwangju2020blog.madiclinic.co.kr';
 const trackedPage = withSiteTracking(async () => <main>공개 화면</main>);
@@ -13,7 +11,6 @@ beforeEach(() => {
   vi.stubEnv('ROOTTALE_API_KEY', 'fixture-key');
   vi.stubEnv('ROOTTALE_API_BASE', 'https://cms.example.test');
   vi.stubEnv('VERCEL_ENV', 'production');
-  requestHeaders.mockResolvedValue(new Headers({ host }));
   fetchMock.mockReset().mockImplementation(async () => Response.json({
     siteTracking: { googleTagManagerId: 'GTM-TEST1234' },
   }));
@@ -22,30 +19,44 @@ beforeEach(() => {
 });
 afterEach(() => { vi.unstubAllEnvs(); vi.unstubAllGlobals(); vi.restoreAllMocks(); });
 
-test.each([host, host.toUpperCase()])('Production 정식 호스트 %s는 관리자 GTM 스크립트와 iframe을 출력한다', async (requestHost) => {
-  requestHeaders.mockResolvedValue(new Headers({ host: requestHost }));
+function runGuardedScript(url: string, options: { iframe?: boolean } = {}): boolean {
+  const win: { location: URL; top?: unknown; ran: boolean } = {
+    location: new URL(url),
+    ran: false,
+  };
+  win.top = options.iframe ? {} : win;
+  new Function('window', productionTrackingScript('window.ran=true;'))(win);
+  return win.ran;
+}
+
+test('Production 환경은 정식 호스트 가드와 함께 관리자 GTM 스크립트를 출력한다', async () => {
   const html = renderToStaticMarkup(await trackedPage(undefined));
   expect(html).toContain('id="google-tag-manager"');
   expect(html).toContain("'GTM-TEST1234'");
-  expect(html).toContain('https://www.googletagmanager.com/ns.html?id=GTM-TEST1234');
   expect(html).toContain('<main>공개 화면</main>');
   expect(html).not.toContain('GTM-T7TXDQ88');
+  expect(runGuardedScript(`https://${host}/column`)).toBe(true);
 });
 
 test.each([
-  ['production', 'preview.vercel.app'], ['production', 'preview.roottale.app'],
-  ['production', 'localhost:3000'], ['production', `www.${host}`],
-  ['production', `${host}.example.test`], ['production', `${host}:3000`],
-  ['production', ''], ['preview', host], ['development', host], ['', host],
-])('%s 환경·호스트 %s에는 GTM을 출력하지 않는다', async (environment, requestHost) => {
-  vi.stubEnv('VERCEL_ENV', environment);
-  requestHeaders.mockResolvedValue(new Headers(requestHost ? { host: requestHost } : {}));
-  expect(renderToStaticMarkup(await trackedPage(undefined))).not.toContain('googletagmanager.com');
-  expect(fetchMock).not.toHaveBeenCalled();
+  `https://${host}/preview/content/id`,
+  `https://${host}/preview/post/id`,
+  'https://preview.vercel.app/column',
+  'https://preview.roottale.app/column',
+  'http://localhost:3000/column',
+  `https://www.${host}/column`,
+  `https://${host}.example.test/column`,
+  `https://${host}:3000/column`,
+])('비정식 주소·미리보기 경로 %s에서는 GTM 스크립트가 실행되지 않는다', (url) => {
+  expect(runGuardedScript(url)).toBe(false);
 });
 
-test('운영 호스트라도 관리자 팝업 iframe 미리보기에는 GTM을 출력하지 않는다', async () => {
-  requestHeaders.mockResolvedValue(new Headers({ host, 'sec-fetch-dest': 'iframe' }));
+test('운영 호스트라도 관리자 팝업 iframe 미리보기에는 GTM이 실행되지 않는다', () => {
+  expect(runGuardedScript(`https://${host}/column`, { iframe: true })).toBe(false);
+});
+
+test.each(['preview', 'development', ''])('%s 환경에는 GTM을 조회하거나 출력하지 않는다', async (environment) => {
+  vi.stubEnv('VERCEL_ENV', environment);
   expect(renderToStaticMarkup(await trackedPage(undefined))).not.toContain('googletagmanager.com');
   expect(fetchMock).not.toHaveBeenCalled();
 });

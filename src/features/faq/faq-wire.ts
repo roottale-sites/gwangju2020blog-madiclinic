@@ -14,7 +14,7 @@ import { categoryNoindexFromWire } from '../seo/category-index';
  *     그 문구를 `faq-registry.ts`의 정적 표에 갖고 있었다.
  *   - `x-roottale-client`를 이 사이트 이름으로 바꿨다.
  */
-export type FaqWireConfig = { apiKey: string; baseUrl: string };
+export type FaqWireConfig = { apiKey: string; baseUrl: string; fresh?: boolean };
 
 export type FaqWireTerm = {
   id: string;
@@ -131,6 +131,7 @@ async function getJson(config: FaqWireConfig, path: string, params?: URLSearchPa
   assertServerOnly();
   const response = await fetch(apiUrl(config, path, params), {
     headers: authHeaders(config.apiKey),
+    ...(config.fresh ? { cache: 'no-store' as const } : { next: { revalidate: 86400 } }),
   });
   if (!response.ok) throw await upstreamError(response);
   return response.json();

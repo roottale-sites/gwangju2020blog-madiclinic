@@ -30,22 +30,31 @@ import { GET as sitemapIndex } from './sitemap.xml/route';
 describe('CMS XML 응답의 CDN 캐시 경계', () => {
   test.each([
     ['/column/rss.xml', columnRss],
-    ['/column-sitemap.xml', columnSitemap],
-    ['/column/sitemap.xml', columnSitemapAlias],
     ['/reviews/rss.xml', reviewRss],
-    ['/reviews-sitemap.xml', reviewSitemap],
-    ['/reviews/sitemap.xml', reviewSitemapAlias],
     ['/faq/rss.xml', faqRss],
-    ['/faq-sitemap.xml', faqSitemap],
-    ['/faq/sitemap.xml', faqSitemapAlias],
-    ['/sitemap.xml', sitemapIndex],
   ])('%s의 정상 빈 응답도 웹훅으로 지울 수 없는 CDN 캐시에 남기지 않는다', async (_, handler) => {
     const response = await handler();
 
     expect(response.status).toBe(200);
     expect(response.headers.get('content-type')).toContain('xml');
     expect(await response.text()).toContain('<?xml version="1.0"');
-    // s-maxage가 되살아나면 초안 때 읽은 빈 피드가 발행 후에도 CDN에 남는다.
     expect(response.headers.get('cache-control')).toBe('no-store');
+  });
+
+  test.each([
+    ['/column-sitemap.xml', columnSitemap],
+    ['/column/sitemap.xml', columnSitemapAlias],
+    ['/reviews-sitemap.xml', reviewSitemap],
+    ['/reviews/sitemap.xml', reviewSitemapAlias],
+    ['/faq-sitemap.xml', faqSitemap],
+    ['/faq/sitemap.xml', faqSitemapAlias],
+    ['/sitemap.xml', sitemapIndex],
+  ])('%s의 200 XML 응답은 짧은 SWR Edge 캐시 헤더를 제공한다', async (_, handler) => {
+    const response = await handler();
+
+    expect(response.status).toBe(200);
+    expect(response.headers.get('content-type')).toContain('xml');
+    expect(await response.text()).toContain('<?xml version="1.0"');
+    expect(response.headers.get('cache-control')).toBe('public, max-age=0, s-maxage=300, stale-while-revalidate=3600');
   });
 });
