@@ -1,4 +1,3 @@
-import { headers } from 'next/headers';
 import { loadSiteContent } from '../features/site-content/source';
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
@@ -18,6 +17,7 @@ import '../styles/site/preferred-source.css';
 import '../styles/site/content-cafe-link.css';
 import '../styles/site/image-lightbox.css';
 import JsonLd from '../components/site/JsonLd';
+import { PublicBodyChrome, PublicHeadChrome } from '../components/site/PublicChrome';
 import SiteLayout from '../components/site/SiteLayout';
 import { clinic } from '../data/clinic';
 import { siteOrigin } from '../data/site';
@@ -57,7 +57,6 @@ const baseMetadata: Metadata = {
 
 /** 검색엔진 소유 확인 코드는 ROOT-ADMIN 설정 → 연동에서 관리한다. */
 export async function generateMetadata(): Promise<Metadata> {
-  if ((await headers()).get('x-madi-preview') === '1') return { robots: { index: false, follow: false }, referrer: 'no-referrer' };
   const verification = await loadSiteVerification();
   return { ...baseMetadata, ...(verification ? { verification } : {}) };
 }
@@ -77,21 +76,22 @@ export const viewport: Viewport = {
  * 404 판정이 끝난 뒤 ROOT-ADMIN 설정을 읽어 withSiteTracking에서 연결한다.
  */
 export default async function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
-  const requestHeaders = await headers();
-  const preview = requestHeaders.get('x-madi-preview') === '1';
-  const content = preview ? undefined : await loadSiteContent();
+  const content = await loadSiteContent();
   return (
     <html lang="ko" data-scroll-behavior="smooth">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        {!preview && <JsonLd nodes={contentEntityJsonLd(content)} />}
+        <PublicHeadChrome><JsonLd nodes={contentEntityJsonLd(content)} /></PublicHeadChrome>
       </head>
       <body>
-        <>{preview ? children : <>
-          <SiteLayout content={content}>{children}</SiteLayout>
-          <RootAnalytics />
-        </>}</>
+        <PublicBodyChrome
+          previewChildren={children}
+          publicChildren={<>
+            <SiteLayout content={content}>{children}</SiteLayout>
+            <RootAnalytics />
+          </>}
+        />
       </body>
     </html>
   );

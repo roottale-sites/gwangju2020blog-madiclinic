@@ -13,7 +13,8 @@ import { faqEntryPath } from '../../../../../features/faq/faq-model';
 import { faqSectionBySlug, faqTopicBySlug } from '../../../../../features/faq/faq-registry';
 import { resolveFaqDetailCollection } from '../../../../../features/faq/faq-source';
 
-export const dynamic = 'force-dynamic';
+export function generateStaticParams() { return []; }
+export const revalidate = 86400;
 
 type Props = { params: Promise<{ section: string; topic: string; slug: string }> };
 

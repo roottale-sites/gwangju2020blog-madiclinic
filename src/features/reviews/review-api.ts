@@ -57,6 +57,7 @@ async function fetchReviewArchive(): Promise<CmsPostContent[]> {
       type: 'post',
       collectionKey: REVIEW_COLLECTION_KEY,
       limit: PAGE_LIMIT,
+      revalidate: REVIEW_DATA_CACHE_TTL_SECONDS,
       ...(cursor ? { cursor } : {}),
     });
     reviews.push(...result.items.filter(isReviewPost));
@@ -67,7 +68,11 @@ async function fetchReviewArchive(): Promise<CmsPostContent[]> {
 }
 
 async function fetchReview(slug: string): Promise<CmsPostContent | null> {
-  const post = await fetchPost({ ...requireCmsConfig(), slugOrId: slug });
+  const post = await fetchPost({
+    ...requireCmsConfig(),
+    slugOrId: slug,
+    revalidate: REVIEW_DATA_CACHE_TTL_SECONDS,
+  });
   return post && isReviewPost(post) ? post : null;
 }
 

@@ -1,13 +1,13 @@
 import type { ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { beforeEach, expect, test, vi } from 'vitest';
-import { headers } from 'next/headers';
 import JsonLd from '../components/site/JsonLd';
 import { contentEntityJsonLd, webPageJsonLd } from '../features/seo/schema';
 import { loadSiteContent } from '../features/site-content/source';
 import RootLayout from './layout';
 
-vi.mock('next/headers', () => ({ headers: vi.fn() }));
+const { pathname } = vi.hoisted(() => ({ pathname: vi.fn(() => '/column') }));
+vi.mock('next/navigation', () => ({ usePathname: pathname }));
 vi.mock('../features/site-content/source', () => ({ loadSiteContent: vi.fn() }));
 vi.mock('../components/site/SiteLayout', () => ({
   default: ({ children }: { children: ReactNode }) => children,
@@ -15,7 +15,7 @@ vi.mock('../components/site/SiteLayout', () => ({
 vi.mock('../features/analytics/RootAnalytics', () => ({ RootAnalytics: () => null }));
 
 beforeEach(() => {
-  vi.mocked(headers).mockResolvedValue(new Headers());
+  pathname.mockReturnValue('/column');
   vi.mocked(loadSiteContent).mockReset().mockResolvedValue({ documents: [] });
 });
 
@@ -37,10 +37,9 @@ test('공통 구조화 데이터는 head에서 한 번만 내고 페이지 노�
   expect(scripts(html)).toHaveLength(2);
 });
 
-test('미리보기는 공통 구조화 데이터와 공통 콘텐츠 조회를 생략한다', async () => {
-  vi.mocked(headers).mockResolvedValue(new Headers({ 'x-madi-preview': '1' }));
+test('공유 문서 미리보기 경로는 공통 구조화 데이터와 공개 chrome을 생략한다', async () => {
+  pathname.mockReturnValue('/preview/content/draft-id');
   const html = renderToStaticMarkup(await RootLayout({ children: <main>미리보기</main> }));
   expect(html).toContain('<main>미리보기</main>');
   expect(html).not.toContain('application/ld+json');
-  expect(loadSiteContent).not.toHaveBeenCalled();
 });

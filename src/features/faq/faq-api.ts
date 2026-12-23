@@ -99,8 +99,7 @@ function requireCmsConfig(): FaqWireConfig {
   return config;
 }
 
-async function allPosts(): Promise<FaqWirePost[]> {
-  const config = requireCmsConfig();
+async function allPosts(config: FaqWireConfig): Promise<FaqWirePost[]> {
   const posts: FaqWirePost[] = [];
   const seenCursors = new Set<string>();
   let cursor: string | undefined;
@@ -228,14 +227,14 @@ export function faqEntryFromPost(
  * 다르면 이 화면이 그 CMS를 표현할 수 없다. 빈 목록으로 내려보내면 "글이 없다"고
  * 잘못 알리게 되므로 `no-model`로 구분한다.
  */
-async function fetchFaqCatalog(): Promise<FaqCatalog | null> {
-  const config = requireCmsConfig();
+async function fetchFaqCatalog(options: { readonly fresh?: boolean } = {}): Promise<FaqCatalog | null> {
+  const config: FaqWireConfig = { ...requireCmsConfig(), ...(options.fresh ? { fresh: true } : {}) };
   const [model, categories] = await Promise.all([
     fetchFaqModel(config),
     fetchFaqCategories(config),
   ]);
   if (!model || model.basePath !== '/faq' || model.categoryDepth !== 2) return null;
-  const posts = await allPosts();
+  const posts = await allPosts(config);
   const preparedPosts = posts.flatMap((post) => {
     const prepared = prepareFaqPost(post, categories, model.categoryDepth);
     return prepared ? [prepared] : [];
@@ -259,7 +258,7 @@ async function fetchFaqCatalog(): Promise<FaqCatalog | null> {
 }
 
 const loadCachedFaqCatalog = unstable_cache(
-  fetchFaqCatalog,
+  () => fetchFaqCatalog(),
   // v2: 글 SEO·공유 이미지와 분류의 완전한 SEO 제목을 함께 보관한다.
   ['faq-catalog-v3'],
   {
@@ -278,7 +277,7 @@ export async function loadFaqCatalog(
 ): Promise<FaqLoadResult> {
   if (!cmsConfig()) return { ok: false, reason: 'unconfigured' };
   try {
-    const data = options.fresh ? await fetchFaqCatalog() : await loadCachedFaqCatalog();
+    const data = options.fresh ? await fetchFaqCatalog({ fresh: true }) : await loadCachedFaqCatalog();
     return data ? { ok: true, data } : { ok: false, reason: 'no-model' };
   } catch (error) {
     console.error(JSON.stringify({
