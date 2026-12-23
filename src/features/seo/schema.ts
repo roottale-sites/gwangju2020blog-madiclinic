@@ -56,7 +56,7 @@ export function contentEntityJsonLd(content?: SiteContent): readonly JsonLdNode[
   {
     '@type': 'WebSite',
     '@id': websiteSchemaId,
-    url: `${siteOrigin}/`,
+    url: siteOrigin,
     name: `${clinic.name} 블로그`,
     inLanguage: 'ko-KR',
     publisher: { '@id': clinicSchemaId },

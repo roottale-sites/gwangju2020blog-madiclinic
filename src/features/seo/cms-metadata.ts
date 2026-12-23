@@ -70,6 +70,7 @@ export function pageSeoMetadata(path: string, seo: PageSeo): Metadata {
   });
   return {
     ...metadata,
+    applicationName: clinic.name,
     openGraph: { ...metadata.openGraph, locale: 'ko_KR', siteName: clinic.name, url: siteUrl(path) },
   };
 }
